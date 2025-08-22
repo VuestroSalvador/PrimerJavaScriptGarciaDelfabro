@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="ejemplo2Gdelfabro.css">
+
+    <title>Interaccion Con JavaScript</title>
+</head>
+<body>
+    <h1>Interaccion con JavaScript</h1>
+    <p id="resultado">Esperando Click</p> 
+
+    <button id="botonparrafo">Click Aqui</button>
+    
+    <button id="botonfondo">Cambia El Fondo</button>
+
+    <button id="botontamaño">Cambia el Tamaño</button>
+
+    <button id="Restablecer">Restablecer</button>
+ 
+    <p id="cantidadclicks">Cantidad de Clicks:</p>
+
+    <script>
+
+        let contador=0;
+        const cantidadClicks = document.getElementById("cantidadclicks");
+        function actualizarContador() {
+        cantidadClicks.textContent = `Cantidad de Clicks: ${contador}`;}
+
+       const botonparrafo=  document.getElementById("botonparrafo");
+       const parrafo = document.getElementById("resultado");
+    
+
+       botonparrafo.addEventListener("click",function() { 
+         parrafo.textContent= "Has Hecho Click"; 
+         parrafo.style.color = "blue";
+         parrafo.style.fontWeight = "bold";
+         contador=contador+1
+         actualizarContador();
+        });
+    
+        const botoncambiafondo = document.getElementById("botonfondo")
+        botoncambiafondo.addEventListener("click",function(){
+        parrafo.style.backgroundColor= "red";
+        document.body.style.backgroundImage= "url('river.jpg')"
+        contador=contador+1
+        actualizarContador();
+        });
+
+        const botoncambiatamaño = document.getElementById("botontamaño")
+        botoncambiatamaño.addEventListener("click",function(){
+        parrafo.style.fontSize= "30px";
+        contador=contador+1
+        actualizarContador();
+        });
+        
+        const restablecer = document.getElementById("Restablecer");  
+        restablecer.addEventListener("click",function(){ 
+        parrafo.textContent = "Esperando Click";
+        parrafo.style.color = "black";
+        parrafo.style.fontWeight = "normal";
+        parrafo.style.backgroundColor = "transparent";
+        parrafo.style.fontSize = "16px";
+        document.body.style.backgroundImage = "none";
+        contador = contador + 1; 
+        actualizarContador();
+        
+        });
+         
+        
+    </script>
+</body>
+</html>

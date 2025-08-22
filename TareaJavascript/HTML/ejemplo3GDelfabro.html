@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funciones y Condicionales</title>
+</head>
+<body>
+<h1>Calculadora De Edad</h1>
+<label for="nacimiento">Año de nacimiento:</label>
+<input type="date" id="nacimiento">
+<button id="calcular">Calcular Edad</button>
+<p id="resultadoEdad"></p>
+<script>
+
+function calcularEdad(FechaNacimiento) {
+const hoy = new Date();
+const nacimiento = new Date(FechaNacimiento);
+
+if(nacimiento > hoy) {
+    return "El año de nacimiento no puede ser futuro";
+}
+
+let años = hoy.getFullYear() - nacimiento.getFullYear();
+let meses = hoy.getMonth() - nacimiento.getMonth(); 
+let dias = hoy.getDate() - nacimiento.getDate();
+
+// Condicional
+if (dias < 0) {
+meses--; 
+const mesAnterior = new Date(hoy.getFullYear(), hoy.getMonth(),0);
+dias += mesAnterior.getDate();
+}
+if (meses < 0) {
+años--;
+meses += 12;
+}
+if (años > 120) {
+return "¿Estás seguro de ese año?";
+} else {
+return `Tienes  ${años} años, ${meses} meses y ${dias} días.`;
+}
+}
+
+// Evento de clic en el botón
+document.getElementById("calcular").addEventListener("click", function() {
+const FechaNacimiento = document.getElementById("nacimiento").value;
+const resultado = calcularEdad(FechaNacimiento);
+document.getElementById("resultadoEdad").textContent = resultado;
+});
+
+</script>
+    
+</body>
+</html>

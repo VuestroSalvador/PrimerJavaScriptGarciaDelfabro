@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primer Programa JavaScript Garcia Delfabro</title>
+</head>
+<body>
+    <h1>Primer Script JavaScript Garcia Delfabro</h1>
+    <script>
+
+    console.log("¡Hola Mundo desde la consola!")
+
+    let nombre = "Salvador"
+    const edad = 17 
+    var ciudad = "Buenos Aires"
+    let estudiante= true 
+    let hobbies = ["programar", "futbol", "musica"] 
+
+    console.log(nombre + " " +  edad + " años " + ciudad)
+
+    console.log( `Hola ${nombre}, tienes ${edad} años y vivís en ${ciudad}`)
+    console.log(`¿Es Estudiante? ${estudiante}`)
+    console.log(`Hobbies: ${hobbies}`)
+
+    let personas = [
+        {nombre: "Salvador", edad:17, ciudad:"Bs. As.",estudiante:true}, 
+        {nombre: "Joaquin", edad:21, ciudad:"Jujuy",estudiante:false},
+        {nombre: "Andres", edad:10, ciudad:"Salta",estudiante:true},
+
+    ]; 
+    console.table(personas)
+    </script>
+</body>
+</html>
